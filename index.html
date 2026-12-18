@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Pesquise anúncios do Mercado Livre, compare preço, desconto e frete e prepare mensagens de divulgação com seu link de afiliado.">
+  <title>Oferta Finder | Mercado Livre</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#results">Pular para os resultados</a>
+
+  <header class="top">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">OF</div>
+      <div><b>OFERTA FINDER</b><small>INTELIGÊNCIA PARA AFILIADOS</small></div>
+    </div>
+    <div class="top-actions">
+      <div class="status" id="status" title="Fonte de dados atual"><i></i><span id="statusText">MERCADO LIVRE · BRASIL</span></div>
+      <button class="icon-btn" id="openSettings" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        <span>Configurações</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">CENTRAL DE OPORTUNIDADES</div>
+      <h1>Encontre ofertas.<br><span>Divulgue com estratégia.</span></h1>
+      <p>Compare preços, descontos e frete para identificar produtos com potencial de divulgação.</p>
+
+      <form id="searchForm" class="search" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="query" class="sr-only">Produto</label>
+        <input id="query" name="q" type="search" placeholder="Ex.: fone bluetooth JBL, air fryer 5L..." minlength="2" required autocomplete="off">
+        <button type="submit" id="searchBtn">Buscar ofertas <b aria-hidden="true">→</b></button>
+      </form>
+
+      <div class="quick">
+        <span>BUSCAS SUGERIDAS</span>
+        <button type="button" data-q="Smart TV 50 polegadas">Smart TV</button>
+        <button type="button" data-q="Fone bluetooth JBL">Fone Bluetooth</button>
+        <button type="button" data-q="Air fryer">Air fryer</button>
+        <button type="button" data-q="SSD 1TB">SSD 1TB</button>
+        <button type="button" data-q="Cadeira gamer">Cadeira gamer</button>
+      </div>
+      <div class="history hidden" id="history"></div>
+    </section>
+
+    <section class="toolbar">
+      <div>
+        <div class="section-kicker">RESULTADOS DA PESQUISA</div>
+        <h2 id="resultTitle">Suas oportunidades aparecerão aqui</h2>
+        <p id="resultMeta">Digite um produto para começar.</p>
+      </div>
+      <div class="filters">
+        <label>Ordenar por
+          <select id="sort">
+            <option value="score">Melhor oportunidade</option>
+            <option value="discount">Maior desconto</option>
+            <option value="price">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+            <option value="commission">Maior comissão estimada</option>
+          </select>
+        </label>
+        <label>Comissão estimada
+          <span class="rate">
+            <input id="commission" type="number" min="0" max="50" step="0.5" value="8" inputmode="decimal">
+            <em>%</em>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section class="refine" id="refine" aria-label="Filtros">
+      <label class="chip"><input type="checkbox" id="fFree"> Só frete grátis</label>
+      <label class="chip"><input type="checkbox" id="fDiscount"> Só com desconto</label>
+      <label class="chip"><input type="checkbox" id="fFull"> Só Full</label>
+      <label class="chip"><input type="checkbox" id="fNew"> Só novos</label>
+      <span class="price-range">
+        <input id="fMin" type="number" min="0" placeholder="Preço mín." inputmode="numeric" aria-label="Preço mínimo">
+        <span>–</span>
+        <input id="fMax" type="number" min="0" placeholder="Preço máx." inputmode="numeric" aria-label="Preço máximo">
+      </span>
+      <button type="button" class="ghost" id="exportCsv" disabled>Exportar CSV</button>
+    </section>
+
+    <div id="notice" class="notice hidden" role="alert"></div>
+
+    <section id="summary" class="summary hidden" aria-label="Resumo">
+      <div><small>ANÚNCIOS EXIBIDOS</small><b id="count">0</b></div>
+      <div><small>COM FRETE GRÁTIS</small><b id="freeCount">0</b></div>
+      <div><small>COM DESCONTO</small><b id="discountCount">0</b></div>
+      <div><small>MELHOR COMISSÃO ESTIMADA</small><b id="bestCommission">R$ 0,00</b></div>
+    </section>
+
+    <section id="results" class="results" aria-live="polite">
+      <div class="empty">
+        <div class="empty-icon" aria-hidden="true">⌕</div>
+        <h3>Pronto para encontrar sua próxima oferta?</h3>
+        <p>Pesquise um produto e compare os anúncios disponíveis.</p>
+      </div>
+    </section>
+
+    <div class="more hidden" id="moreWrap">
+      <button type="button" class="ghost" id="loadMore">Carregar mais anúncios</button>
+    </div>
+
+    <section class="disclaimer">
+      <b>Transparência nas estimativas</b>
+      <p>O percentual de comissão é uma simulação configurável, não uma confirmação do Mercado Livre. O valor efetivo depende das regras, categoria, campanha e validação da venda. Confirme sua comissão no painel de afiliados e utilize seu link oficial. Links de afiliado e configurações ficam salvos apenas neste navegador.</p>
+    </section>
+
+    <footer>OFERTA FINDER <span>Ferramenta independente · Não afiliada ao Mercado Livre</span></footer>
+  </main>
+
+  <dialog id="settings" class="settings" aria-labelledby="settingsTitle">
+    <form method="dialog" id="settingsForm">
+      <header>
+        <h2 id="settingsTitle">Configurações</h2>
+        <button type="button" class="icon-btn close" data-close aria-label="Fechar">✕</button>
+      </header>
+
+      <fieldset>
+        <legend>Conexão com o Mercado Livre</legend>
+        <p class="hint">A busca do Mercado Livre pode exigir autenticação. Escolha uma das opções abaixo — ou deixe em branco para tentar a busca pública.</p>
+        <label>URL do seu proxy <small>(recomendado para GitHub Pages)</small>
+          <input id="cfgProxy" type="url" placeholder="https://oferta-finder.seunome.workers.dev">
+        </label>
+        <label>Access token do Mercado Livre <small>(expira em ~6 horas)</small>
+          <input id="cfgToken" type="password" placeholder="APP_USR-..." autocomplete="off" spellcheck="false">
+        </label>
+        <p class="hint">O token fica salvo só neste navegador e é enviado apenas para <code>api.mercadolibre.com</code>. Veja o README para criar o proxy gratuito no Cloudflare.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Mensagem de divulgação</legend>
+        <label>Modelo
+          <textarea id="cfgTemplate" rows="7" spellcheck="false"></textarea>
+        </label>
+        <p class="hint">Variáveis: <code>{titulo}</code> <code>{preco}</code> <code>{preco_antigo}</code> <code>{desconto}</code> <code>{frete}</code> <code>{parcelas}</code> <code>{link}</code>. Linhas cuja variável ficar vazia são removidas.</p>
+        <button type="button" class="ghost small" id="resetTemplate">Restaurar modelo padrão</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dados salvos</legend>
+        <p class="hint" id="savedLinksCount">Nenhum link de afiliado salvo neste navegador.</p>
+        <button type="button" class="ghost small danger" id="clearLinks">Apagar links salvos</button>
+      </fieldset>
+
+      <footer>
+        <button type="button" class="ghost" data-close>Cancelar</button>
+        <button type="submit" value="save" class="primary" id="saveSettings">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <template id="cardTemplate">
+    <article class="card">
+      <a class="product-image" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt=""></a>
+      <div class="product-main">
+        <div class="tags"></div>
+        <h3 class="title"><a target="_blank" rel="noopener"></a></h3>
+        <div class="prices"><b class="price"></b><span class="old-price"></span><span class="discount"></span></div>
+        <div class="details"></div>
+        <div class="seller"></div>
+      </div>
+      <aside class="affiliate">
+        <small>COMISSÃO SIMULADA</small>
+        <strong class="commission"></strong>
+        <span class="commission-note"></span>
+        <div class="score">
+          <div><span>Índice de oportunidade</span><b></b></div>
+          <div class="bar"><i></i></div>
+        </div>
+        <a class="buy" target="_blank" rel="noopener">Ver anúncio no Mercado Livre ↗</a>
+        <label class="link-label">Seu link oficial de afiliado
+          <input class="affiliate-link" type="url" placeholder="Cole seu link de afiliado aqui">
+        </label>
+        <div class="share">
+          <button class="copy" type="button">Copiar mensagem</button>
+          <button class="whats" type="button" aria-label="Enviar pelo WhatsApp">WhatsApp</button>
+        </div>
+      </aside>
+    </article>
+  </template>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
